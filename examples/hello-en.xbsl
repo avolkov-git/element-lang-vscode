@@ -1,0 +1,40 @@
+import Std::Time
+
+// English syntax uses the same highlighting palette as Russian syntax.
+const EMPTY_TITLE: String = "No events"
+
+structure Month
+    req val Index: Number
+    req val Name: String
+;
+
+static method GetMonths(): Array<Month>
+    return [new Month(0, "January"), new Month(1, "February")]
+;
+
+method GetTitle(SelectedMonth: Month?): String
+    if SelectedMonth is Month and not (SelectedMonth == Undefined)
+        return "%{SelectedMonth.Name}"
+    else
+        return EMPTY_TITLE
+    ;
+;
+
+method GetCount(): Number
+    val StartTime = Time{00:00:00}
+    val Delay = 2h30m50ms
+    val IsReady = True
+    var IsEmpty = False
+    val Selection = Query{
+        SELECT COUNT(Events.Ref) AS EventCount
+        FROM Events AS Events
+        WHERE Events.Start >= %StartTime
+    }
+    return Selection.Execute().Single().EventCount
+;
+
+// Mixing keyword languages is supported, too.
+статический method Mixed(): Строка
+    знч Message = "English and русский"
+    return Message
+;

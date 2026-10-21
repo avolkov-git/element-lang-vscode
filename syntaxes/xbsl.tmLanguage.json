@@ -93,7 +93,7 @@
       "patterns": [
         {
           "name": "meta.embedded.block.query.xbsl",
-          "begin": "\\b(Запрос)(\\s*)(\\{)",
+          "begin": "\\b(Запрос|Query)(\\s*)(\\{)",
           "beginCaptures": {
             "1": {
               "name": "keyword.other.query.literal.xbsl"
@@ -118,11 +118,11 @@
             },
             {
               "name": "support.function.aggregate.xbql",
-              "match": "\\b(КОЛИЧЕСТВО|СУММА|МАКСИМУМ|МИНИМУМ|СРЕДНЕЕ)\\b"
+              "match": "(?i:\\b(КОЛИЧЕСТВО|COUNT|СУММА|SUM|МАКСИМУМ|MAX|МИНИМУМ|MIN|СРЕДНЕЕ|AVG)\\b)"
             },
             {
               "name": "keyword.control.query.xbql",
-              "match": "\\b(ВЫБРАТЬ|ИЗ|ГДЕ|КАК|МЕЖДУ|И|ИЛИ|НЕ|ПО|УПОРЯДОЧИТЬ|ВОЗР|УБЫВ|СГРУППИРОВАТЬ|ИМЕЮЩИЕ|ОБЪЕДИНИТЬ|ВСЕ|ПЕРВЫЕ|РАЗЛИЧНЫЕ|ЛЕВОЕ|ПРАВОЕ|ВНУТРЕННЕЕ|СОЕДИНЕНИЕ)\\b"
+              "match": "(?i:\\b(ВЫБРАТЬ|SELECT|ИЗ|FROM|ГДЕ|WHERE|КАК|AS|МЕЖДУ|BETWEEN|И|AND|ИЛИ|OR|НЕ|NOT|ПО|BY|ON|УПОРЯДОЧИТЬ|ORDER|ВОЗР|ASC|УБЫВ|DESC|СГРУППИРОВАТЬ|GROUP|ИМЕЮЩИЕ|HAVING|ОБЪЕДИНИТЬ|UNION|ВСЕ|ALL|ПЕРВЫЕ|TOP|РАЗЛИЧНЫЕ|DISTINCT|ЛЕВОЕ|LEFT|ПРАВОЕ|RIGHT|ВНУТРЕННЕЕ|INNER|СОЕДИНЕНИЕ|JOIN)\\b)"
             },
             {
               "match": "\\b([\\p{Lu}][\\p{L}\\p{N}_]*(?:\\.[\\p{Lu}][\\p{L}\\p{N}_]*)*)(\\.)([\\p{Lu}][\\p{L}\\p{N}_]*)\\b",
@@ -206,7 +206,7 @@
       "patterns": [
         {
           "name": "meta.literal.typed.xbsl",
-          "match": "\\b(Ресурс|Байты|Версия|Время|Дата|ДатаВремя|Длительность|Момент|Тип|Ууид)(\\{)([^}]*)(\\})",
+          "match": "\\b((?:Ресурс|Resource)|(?:Байты|Bytes)|(?:Версия|Version)|(?:Время|Time)|(?:Дата|Date)|(?:ДатаВремя|DateTime)|(?:Длительность|Duration)|(?:Момент|Instant)|(?:Тип|Type)|(?:Ууид|Uuid))(\\{)([^}]*)(\\})",
           "captures": {
             "1": {
               "name": "support.type.literal.xbsl"
@@ -228,7 +228,7 @@
       "patterns": [
         {
           "name": "constant.numeric.duration.xbsl",
-          "match": "(?<![\\p{L}\\p{N}_])(?:[+-])?(?=(?:\\d+д|\\d+ч|\\d+м(?!с)|\\d+с|\\d+мс))(?:\\d+д)?(?:\\d+ч)?(?:\\d+м(?!с))?(?:\\d+с)?(?:\\d+мс)?(?![\\p{L}\\p{N}_])"
+          "match": "(?<![\\p{L}\\p{N}_])(?:[+-])?(?=\\d+(?:д|d|ч|h|мс|ms|м(?!с)|m(?!s)|с|s))(?:\\d+(?:д|d))?(?:\\d+(?:ч|h))?(?:\\d+(?:м(?!с)|m(?!s)))?(?:\\d+(?:с|s))?(?:\\d+(?:мс|ms))?(?![\\p{L}\\p{N}_])"
         }
       ]
     },
@@ -244,7 +244,7 @@
       "patterns": [
         {
           "name": "meta.import.xbsl",
-          "match": "\\b(импорт)\\b\\s+((?:[\\p{L}_][\\p{L}\\p{N}_]*)(?:::(?:[\\p{L}_][\\p{L}\\p{N}_]*))*)",
+          "match": "\\b(импорт|import)\\b\\s+((?:[\\p{L}_][\\p{L}\\p{N}_]*)(?:::(?:[\\p{L}_][\\p{L}\\p{N}_]*))*)",
           "captures": {
             "1": {
               "name": "keyword.control.import.xbsl"
@@ -321,7 +321,7 @@
         },
         {
           "name": "support.type.xbsl",
-          "match": "\\b(Авто|ничто|[\\p{L}_][\\p{L}\\p{N}_]*)(?:(?:::|\\.)[\\p{L}_][\\p{L}\\p{N}_]*)*\\b"
+          "match": "\\b((?:Авто|Auto)|(?:ничто|void)|[\\p{L}_][\\p{L}\\p{N}_]*)(?:(?:::|\\.)[\\p{L}_][\\p{L}\\p{N}_]*)*\\b"
         }
       ]
     },
@@ -361,7 +361,7 @@
       "patterns": [
         {
           "name": "meta.function.xbsl",
-          "begin": "\\b(абстрактный)\\b\\s+(?:(статический)\\b\\s+)?(метод)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
+          "begin": "\\b(абстрактный|abstract)\\b\\s+(?:(статический|static)\\b\\s+)?(метод|method)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
           "beginCaptures": {
             "1": {
               "name": "keyword.control.xbsl"
@@ -391,7 +391,7 @@
         },
         {
           "name": "meta.function.xbsl",
-          "begin": "\\b(?:(статический)\\b\\s+)?(метод)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
+          "begin": "\\b(?:(статический|static)\\b\\s+)?(метод|method)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
           "beginCaptures": {
             "1": {
               "name": "storage.modifier.xbsl"
@@ -422,7 +422,7 @@
       "patterns": [
         {
           "name": "meta.exception.definition.xbsl",
-          "match": "\\b(исключение)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "match": "\\b(исключение|exception)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
           "captures": {
             "1": {
               "name": "keyword.declaration.type.xbsl"
@@ -434,7 +434,7 @@
         },
         {
           "name": "meta.type.definition.xbsl",
-          "match": "\\b(структура|перечисление|контракт)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "match": "\\b((?:структура|structure)|(?:перечисление|enum)|контракт)\\b\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
           "captures": {
             "1": {
               "name": "keyword.declaration.type.xbsl"
@@ -450,7 +450,7 @@
       "patterns": [
         {
           "name": "meta.constant.definition.xbsl",
-          "begin": "\\b(конст)\\b\\s+([A-ZА-ЯЁ][A-ZА-ЯЁ0-9_]*)\\b",
+          "begin": "\\b(конст|const)\\b\\s+([A-ZА-ЯЁ][A-ZА-ЯЁ0-9_]*)\\b",
           "beginCaptures": {
             "1": {
               "name": "storage.modifier.constant.xbsl"
@@ -475,7 +475,7 @@
       "patterns": [
         {
           "name": "meta.variable.definition.xbsl",
-          "begin": "\\b((?:(?:обз|пер|знч|исп)\\b\\s+)+)([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
+          "begin": "\\b((?:(?:(?:обз|req)|(?:пер|var)|(?:знч|val)|(?:исп|use))\\b\\s+)+)([\\p{L}_][\\p{L}\\p{N}_]*)\\b",
           "beginCaptures": {
             "1": {
               "name": "storage.modifier.xbsl"
@@ -500,7 +500,7 @@
       "patterns": [
         {
           "name": "support.type.xbsl",
-          "match": "\\b(ничто|неизвестно|никогда)\\b"
+          "match": "\\b((?:ничто|void)|(?:неизвестно|unknown)|(?:никогда|never))\\b"
         }
       ]
     },
@@ -508,7 +508,7 @@
       "patterns": [
         {
           "name": "meta.type.instantiation.xbsl",
-          "begin": "\\b(новый)\\b",
+          "begin": "\\b(новый|new)\\b",
           "beginCaptures": {
             "1": {
               "name": "keyword.control.xbsl"
@@ -523,13 +523,13 @@
         },
         {
           "name": "meta.type.check.xbsl",
-          "begin": "\\b(как|это)\\b",
+          "begin": "\\b((?:как|as)|(?:это|is))\\b",
           "beginCaptures": {
             "1": {
               "name": "keyword.control.xbsl"
             }
           },
-          "end": "(?=\\s*(?:,|\\)|\\}|;|$))",
+          "end": "(?=\\s*(?:,|\\)|\\}|;|$|\\b(?:и|and|или|or)\\b))",
           "patterns": [
             {
               "include": "#type-patterns"
@@ -542,15 +542,15 @@
       "patterns": [
         {
           "name": "keyword.control.xbsl",
-          "match": "\\b(абстрактный|импорт|иначе\\s+если|если|иначе|пока|для|по|из|до|попытка|поймать|выбросить|возврат|не|и|или|как|это|этот|когда|выбор)\\b"
+          "match": "\\b((?:абстрактный|abstract)|(?:импорт|import)|(?:иначе|else)\\s+(?:если|if)|(?:если|if)|(?:иначе|else)|(?:пока|while)|(?:для|for)|(?:по|to)|(?:из|in)|до|(?:попытка|try)|(?:поймать|catch)|(?:выбросить|throw)|(?:возврат|return)|(?:не|not)|(?:и|and)|(?:или|or)|(?:как|as)|(?:это|is)|(?:этот|this)|(?:когда|when)|(?:выбор|case)|вконце|finally|вниз|down|область|scope|прервать|break|продолжить|continue|умолчание|default|шаг|step)\\b"
         },
         {
           "name": "storage.modifier.xbsl",
-          "match": "\\b(пер|знч|обз|исп|конст|статический)\\b"
+          "match": "\\b((?:пер|var)|(?:знч|val)|(?:обз|req)|(?:исп|use)|(?:конст|const)|(?:статический|static))\\b"
         },
         {
           "name": "keyword.declaration.xbsl",
-          "match": "\\b(метод|структура|перечисление|контракт|исключение)\\b"
+          "match": "\\b((?:метод|method)|(?:структура|structure)|(?:перечисление|enum)|контракт|(?:исключение|exception)|конструктор|constructor)\\b"
         }
       ]
     },
@@ -558,11 +558,11 @@
       "patterns": [
         {
           "name": "constant.language.boolean.xbsl",
-          "match": "\\b(Истина|Ложь)\\b"
+          "match": "\\b((?:Истина|True)|(?:Ложь|False))\\b"
         },
         {
           "name": "constant.language.xbsl",
-          "match": "\\b(Неопределено)\\b"
+          "match": "\\b(Неопределено|Undefined)\\b"
         }
       ]
     },

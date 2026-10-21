@@ -6,3 +6,7 @@ examples/**
 *.vsix
 .editorconfig
 **/.DS_Store
+docs/**
+tests/**
+node_modules/**
+package-lock.json
