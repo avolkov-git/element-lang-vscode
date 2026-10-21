@@ -2,7 +2,7 @@
   "name": "1c-element",
   "displayName": "1C:Element Language Support",
   "description": "Syntax highlighting and basic language configuration for 1C:Element XBSL files.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "avolkov-git",
   "icon": "assets/icon.png",
   "license": "MIT",
